@@ -25,6 +25,8 @@ def inline(match):
     if not p.exists():
         return match.group(0)
     mime = mimetypes.guess_type(p.name)[0] or "application/octet-stream"
+    if p.suffix.lower() == ".webp":
+        mime = "image/webp"
     data = base64.b64encode(p.read_bytes()).decode("ascii")
     return 'src="data:%s;base64,%s"' % (mime, data)
 
