@@ -67,20 +67,54 @@ document.querySelectorAll('img[src]').forEach(function (img) {
   });
 });
 
-// 全屏切换（不支持全屏 API 的浏览器不显示按钮）
+// 全屏切换；浏览器拒绝或静默失败时给一条提示
 (function () {
   var btn = document.getElementById('fs-toggle');
   var el = document.documentElement;
   if (!btn || !el.requestFullscreen) return;
   btn.hidden = false;
+
+  var hint = null;
+  var timer = null;
+
+  function toast(msg) {
+    if (!hint) {
+      hint = document.createElement('div');
+      hint.className = 'fs-hint';
+      hint.setAttribute('role', 'status');
+      document.body.appendChild(hint);
+    }
+    hint.textContent = msg;
+    hint.classList.add('show');
+    clearTimeout(hint.dataset.t);
+    hint.dataset.t = setTimeout(function () { hint.classList.remove('show'); }, 4200);
+  }
+
+  function enter() {
+    var p = el.requestFullscreen();
+    if (p && p.then) {
+      p.catch(function () {
+        toast('这个浏览器没有开放全屏，可以在菜单里选「添加到主屏幕」，从图标打开就没有地址栏。');
+      });
+    }
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (!document.fullscreenElement) {
+        toast('这个浏览器没有开放全屏，可以在菜单里选「添加到主屏幕」，从图标打开就没有地址栏。');
+      }
+    }, 900);
+  }
+
   btn.addEventListener('click', function () {
     if (document.fullscreenElement) {
       document.exitFullscreen();
     } else {
-      el.requestFullscreen().catch(function () {});
+      enter();
     }
   });
+
   document.addEventListener('fullscreenchange', function () {
+    clearTimeout(timer);
     btn.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
   });
 })();
