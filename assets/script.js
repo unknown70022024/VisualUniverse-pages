@@ -66,3 +66,21 @@ document.querySelectorAll('img[src]').forEach(function (img) {
     setTimeout(function () { img.src = src + '?r=' + Date.now(); }, 400);
   });
 });
+
+// 全屏切换（不支持全屏 API 的浏览器不显示按钮）
+(function () {
+  var btn = document.getElementById('fs-toggle');
+  var el = document.documentElement;
+  if (!btn || !el.requestFullscreen) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else {
+      el.requestFullscreen().catch(function () {});
+    }
+  });
+  document.addEventListener('fullscreenchange', function () {
+    btn.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+  });
+})();
