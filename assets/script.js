@@ -16,7 +16,7 @@
     lastFocus = document.activeElement;
     lbImg.src = img.currentSrc || img.src;
     lbImg.alt = img.alt || '';
-    lbCap.textContent = cap ? cap.textContent.trim() : '';
+    lbCap.innerHTML = cap ? cap.innerHTML.trim() : '';
     lb.classList.add('open');
     lb.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';

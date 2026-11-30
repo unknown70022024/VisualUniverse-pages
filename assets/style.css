@@ -473,6 +473,13 @@ figcaption strong {
 
 /* ---------- responsive ---------- */
 
+/* 手机上：图注移到图片上方 */
+@media (max-width: 767px) {
+  main figure { display: flex; flex-direction: column; }
+  main figcaption { order: -1; margin-top: 0; margin-bottom: 14px; }
+  main figcaption strong { margin-bottom: 4px; }
+}
+
 @media (max-width: 820px) {
   :root { --pad: 20px; }
   body { font-size: 16px; }
