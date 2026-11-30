@@ -1,0 +1,7 @@
+# 本地素材备份，不发布
+reference/
+# 手机用的单文件版本，不发布
+standalone/
+*.zip
+__pycache__/
+*.pyc

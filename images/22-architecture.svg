@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="235 0 1060 1000" width="1060" height="1000">
+<rect x="235" y="0" width="1060" height="1000" fill="#0a0a0b"/>
+<line x1="280" y1="120" x2="280" y2="930" stroke="#2b2b31" stroke-width="1"/>
+<path d="M 274 921 L 280 930 L 286 921" fill="none" stroke="#2b2b31" stroke-width="1.4"/>
+<text x="258" y="470" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#8e8f96" text-anchor="middle" font-weight="400" opacity="1">依</text>
+<text x="258" y="496" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#8e8f96" text-anchor="middle" font-weight="400" opacity="1">赖</text>
+<text x="258" y="522" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#8e8f96" text-anchor="middle" font-weight="400" opacity="1">只</text>
+<text x="258" y="548" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#8e8f96" text-anchor="middle" font-weight="400" opacity="1">能</text>
+<text x="258" y="574" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#8e8f96" text-anchor="middle" font-weight="400" opacity="1">向</text>
+<text x="258" y="600" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#8e8f96" text-anchor="middle" font-weight="400" opacity="1">下</text>
+<text x="350" y="96" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="1" letter-spacing="2">应用层 · 宿主程序</text>
+<rect x="350" y="110" width="900" height="140" rx="3" fill="#111113" stroke="#2b2b31" stroke-width="1"/>
+<line x1="800.0" y1="130" x2="800.0" y2="232" stroke="#2b2b31" stroke-width="1"/>
+<text x="380" y="156" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="25" fill="#ededed" text-anchor="start" font-weight="400" opacity="1">界面与命令行</text>
+<text x="380" y="190" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="1">菜单、面板、命令行</text>
+<text x="380" y="222" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="0.85">只依赖契约，不接触引擎</text>
+<text x="830.0" y="156" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="25" fill="#ededed" text-anchor="start" font-weight="400" opacity="1">运行框架</text>
+<text x="830.0" y="190" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="1">注册表 · 命令总线 · 帧队列</text>
+<text x="830.0" y="222" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="0.85">7 个模块 · 203 个文件 · 7.4 万行</text>
+<line x1="800.0" y1="250" x2="800.0" y2="310" stroke="#7c7c8a" stroke-width="2.2"/>
+<path d="M 792.0 306 L 800.0 320 L 808.0 306" fill="none" stroke="#7c7c8a" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="350" y="320" width="900" height="94" rx="3" fill="#111113" stroke="#2b2b31" stroke-width="1"/>
+<text x="380" y="356" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="25" fill="#ededed" text-anchor="start" font-weight="400" opacity="1">契约层</text>
+<text x="380" y="390" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="1">界面能看到的全部接口与数据</text>
+<text x="1224" y="356" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#9fc0ff" text-anchor="end" font-weight="400" opacity="1">不依赖引擎即可编译</text>
+<line x1="800.0" y1="414" x2="800.0" y2="474" stroke="#7c7c8a" stroke-width="2.2"/>
+<path d="M 792.0 470 L 800.0 484 L 808.0 470" fill="none" stroke="#7c7c8a" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="350" y="484" width="900" height="94" rx="3" fill="#111113" stroke="#2b2b31" stroke-width="1"/>
+<text x="380" y="520" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="25" fill="#ededed" text-anchor="start" font-weight="400" opacity="1">适配层</text>
+<text x="380" y="554" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="1">把引擎接口翻译成契约</text>
+<text x="1224" y="520" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#9fc0ff" text-anchor="end" font-weight="400" opacity="1">唯一接触引擎的模块</text>
+<line x1="800.0" y1="578" x2="800.0" y2="638" stroke="#7c7c8a" stroke-width="2.2"/>
+<path d="M 792.0 634 L 800.0 648 L 808.0 634" fill="none" stroke="#7c7c8a" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="320" y="600" width="960" height="370" rx="4" fill="none" stroke="#45454f" stroke-width="1.2"/>
+<text x="340" y="634" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="1" letter-spacing="1">引擎  CelestialCore</text>
+<rect x="350" y="654" width="900" height="98" rx="3" fill="#111113" stroke="#2b2b31" stroke-width="1"/>
+<text x="380" y="690" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="25" fill="#ededed" text-anchor="start" font-weight="400" opacity="1">渲染层</text>
+<text x="380" y="722" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="1">场景 · 渲染 · 着色器 · 测光</text>
+<text x="380" y="744" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="0.85">在图形线程上运行</text>
+<line x1="320" y1="788" x2="1280" y2="788" stroke="#45454f" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="332" y="814" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="1">图形边界：上方持有窗口与 OpenGL</text>
+<line x1="800.0" y1="752" x2="800.0" y2="830" stroke="#7c7c8a" stroke-width="2.2"/>
+<path d="M 792.0 826 L 800.0 840 L 808.0 826" fill="none" stroke="#7c7c8a" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="350" y="840" width="900" height="108" rx="3" fill="#111113" stroke="#2b2b31" stroke-width="1"/>
+<text x="380" y="876" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="25" fill="#ededed" text-anchor="start" font-weight="400" opacity="1">计算内核</text>
+<text x="380" y="908" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="1">Java 科学计算：时间 · 参考系 · SPICE 星历 · 星表 · 历算 · 眼模型</text>
+<text x="380" y="934" font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#8e8f96" text-anchor="start" font-weight="400" opacity="0.85">不依赖窗口与图形接口，可单独运行验证</text>
+</svg>

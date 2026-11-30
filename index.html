@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Universe</title>
+<meta name="description" content="Visual Universe 是一个天文应用：相机不绑定在地心坐标系，可以在空间中自由移动，近距离观察天体、人造卫星，带回历算与航天历史。">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23f2f2f2' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='5' fill='none' stroke='%239a9aa0' stroke-width='1.4' transform='rotate(-25 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">Visual Universe</a>
+    <nav class="nav">
+      <a href="#intro">简介</a>
+      <a href="#showcase">项目展示</a>
+      <a href="#iteration">迭代</a>
+      <a href="#science">科学性</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>Visual<br>Universe</h1>
+      <p class="lead">Visual Universe 是一个天文应用，相机不绑定在地心坐标系，可以在空间中自由移动。</p>
+      <p class="hero-note">近距离观察行星、卫星与人造卫星，并提供历算与航天历史功能。</p>
+    </div>
+  </section>
+
+  <!-- 简介 -->
+  <section id="intro" class="section">
+    <div class="wrap">
+      <h2><span class="num">01</span>项目简介</h2>
+      <div class="prose">
+        <p>Visual Universe 是一个天文应用，主要功能是在空间中观察各类天体与人造卫星。多数天文软件将相机固定在地心坐标系中，使用者的视角始终位于地球；Visual Universe 的相机可以在空间中自由移动，从任意位置和距离观察目标。</p>
+        <p>在此基础上，应用还提供历算与航天历史两部分功能：前者按指定时间与观测者计算天象和卫星过境；后者依据 SPICE 星历，复现已执行任务中探测器的位置与视角。</p>
+      </div>
+
+      <div class="module">
+        <h3><span class="num-sm">1.1</span>技术栈与架构</h3>
+        <div class="arch" role="img" aria-label="架构图：应用层经由契约层、适配层访问引擎 CelestialCore，引擎内分为渲染层与计算内核">
+          <p class="arch-caption">应用层 · 宿主程序</p>
+          <div class="arch-row arch-split">
+            <div class="arch-cell">
+              <h4>界面与命令行</h4>
+              <p>菜单、面板、命令行</p>
+              <p class="arch-note">只依赖契约，不接触引擎</p>
+            </div>
+            <div class="arch-cell">
+              <h4>运行框架</h4>
+              <p>注册表 · 命令总线 · 帧队列</p>
+              <p class="arch-note">7 个模块 · 203 个文件 · 7.4 万行</p>
+            </div>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true"></div>
+
+          <div class="arch-row">
+            <div class="arch-head"><h4>契约层</h4><span class="arch-tag">不依赖引擎即可编译</span></div>
+            <p>界面能看到的全部接口与数据</p>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true"></div>
+
+          <div class="arch-row">
+            <div class="arch-head"><h4>适配层</h4><span class="arch-tag">唯一接触引擎的模块</span></div>
+            <p>把引擎接口翻译成契约</p>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true"></div>
+
+          <div class="arch-engine">
+            <p class="arch-engine-label">引擎 CelestialCore</p>
+            <div class="arch-row">
+              <h4>渲染层</h4>
+              <p>场景 · 渲染 · 着色器 · 测光</p>
+              <p class="arch-note">在图形线程上运行</p>
+            </div>
+            <p class="arch-divider">图形边界：上方持有窗口与 OpenGL，下方不依赖任何图形接口</p>
+            <div class="arch-row">
+              <h4>计算内核</h4>
+              <p>Java 科学计算：时间尺度 · 参考系 · SPICE 星历 · 星表 · 历算 · 眼模型</p>
+              <p class="arch-note">可脱离界面单独运行，用于校验与批量出图</p>
+            </div>
+          </div>
+        </div>
+        <p class="arch-foot">依赖方向自上而下；箭头只向下，不回指。</p>
+
+        <div class="prose">
+          <p>Visual Universe 是构建在自行开发的引擎 CelestialCore 之上的应用。CelestialCore 由渲染层与计算内核组成：渲染层负责图形输出，计算内核负责 Java 科学计算，包括时间尺度、参考系、SPICE 星历、星表、历算与眼模型；两者在同一引擎内严格分层，以图形接口为界。</p>
+          <p>应用是 Java 17 桌面程序，图形部分由 libGDX 与 LWJGL 接入 OpenGL 完成。引擎与应用的边界同样严格：应用位于最上层，经由契约层与适配层访问引擎，依赖方向单一。这样分层有三个好处。</p>
+          <p>一是计算部分不受界面改动影响。星历、星表、历算与眼模型的计算都在计算内核中完成，界面的调整不会改变这些计算；计算内核不依赖窗口，可以脱离界面单独运行，用于校验与批量出图。</p>
+          <p>二是渲染管线可以整体更换。渲染层只负责呈现内核算出的结果，更换渲染流程不影响计算部分。</p>
+          <p>三是便于跨平台。计算部分不依赖图形接口，更换操作系统时只需处理图形层。</p>
+          <p>上述边界由检查脚本维持：契约层在不含引擎的情况下必须编译通过；适配层以外的模块出现引擎代码，检查即判定失败。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目展示 -->
+  <section id="showcase" class="section">
+    <div class="wrap">
+      <h2><span class="num">02</span>项目展示</h2>
+      <p class="section-lead">以下五个部分分别介绍应用的主要功能。</p>
+
+      <!-- 天体展示 -->
+      <div class="module">
+        <h3><span class="num-sm">2.1</span>天体展示</h3>
+        <p class="section-lead tight">应用中可观察太阳系内的行星、天然卫星、矮行星、小行星和彗星。其中 2.2 万颗小行星与矮行星带有三维形状模型，可以拉近看外形；行星与主要卫星按真实轨道运行。</p>
+        <p class="section-lead tight">太阳系之外的背景星空由星表数据渲染：发光恒星 253 万条取自 AT-HYG 星表，另有 11.8 万条取自依巴谷星表，更暗的星按视场由 1.23 亿行点源星表分层加载。深空天体 167 万个，星团 7,376 个。全部数据合计 7.44 GB。下面展示几个应用内渲染的天体。</p>
+        <div class="grid-2">
+          <figure class="fig-side">
+            <img src="images/01-earth.webp" width="1280" height="720" alt="地球">
+            <figcaption><strong>地球</strong>整个系统的原点，也是渲染的标尺：海陆配比、云层分布、晨昏线的位置，都决定其他天体看起来是否可信。图中这颗地球采用真实地表纹理，云带与大陆轮廓清晰可辨。</figcaption>
+          </figure>
+          <figure class="fig-side">
+            <img src="images/02-titan-saturn.webp" width="2560" height="1508" alt="土星与土卫六">
+            <figcaption><strong>土星与土卫六 Titan</strong>土卫六是土星最大的卫星，直径约 5150 公里，拥有太阳系卫星中最浓厚的大气层：以氮气为主，甲烷雾霾悬浮其中，使它呈现均匀的橙黄色。2005 年惠更斯号曾在这里着陆。</figcaption>
+          </figure>
+          <figure class="fig-side">
+            <img src="images/03-jupiter-io.webp" width="2560" height="1508" alt="木星与木卫一">
+            <figcaption><strong>木星与木卫一 Io</strong>木卫一是太阳系中火山活动最剧烈的天体，四百多座活火山由木星潮汐加热驱动，硫化物在表面铺出黄、橙、红的斑驳色块。图中木星标志性的条纹与风暴涡旋清晰可见，木卫一是它身旁偏黄的小点。</figcaption>
+          </figure>
+          <figure class="fig-side">
+            <img src="images/04-pan-rings.webp" width="2560" height="1600" alt="环面中的土卫十八，以标记点标出">
+            <figcaption><strong>恩克环缝中的土卫十八 Pan</strong>土卫十八是土星最内侧的已知卫星，最长处不过三十五公里。它守在 A 环的恩克环缝里，靠引力维持这条约 325 公里宽的缝隙不被填满。图中视角几乎与环面平行，土星占住画面左侧，土卫十八在环面上以一个小圆圈标出。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 人造卫星 -->
+      <div class="module">
+        <h3><span class="num-sm">2.2</span>人造卫星展示</h3>
+        <p class="section-lead tight">应用中的人造物体共 14,233 个，都带三维模型，可以拉近观察外形与太阳翼。轨道由公开的轨道根数推算，位置随时间变化。下面只展示其中几个有代表性的。</p>
+
+        <figure class="bleed fig-side">
+          <img src="images/05-themis-e.webp" width="2560" height="1408" alt="THEMIS E 与地球">
+          <figcaption><strong>THEMIS E</strong>THEMIS 是 NASA 于 2007 年 2 月发射的科学任务，全称「亚暴期间事件与宏观尺度相互作用的时间历程」，核心目标是解开地球磁层亚暴究竟在哪里、如何被触发。五颗相同的探测器沿磁尾排开、同步测量，像布在太空里的一排测站。图中可见它标志性的六根伸杆——四根径向、两根轴向，磁强计装在杆端以避开卫星本体的磁干扰。</figcaption>
+        </figure>
+
+        <figure class="bleed fig-side">
+          <img src="images/06-starlink.webp" width="2560" height="1490" alt="星链卫星">
+          <figcaption><strong>星链 STARLINK-1134</strong>星链是 SpaceX 自 2019 年起批量部署的低轨宽带星座，卫星运行在约 550 公里高度，数量以千计。这颗是第一代平台之一：扁平箭形、单侧太阳能板兼作天线，靠氪离子推进器自主变轨与避碰。它们分布在地球上空的同一壳层中，单颗卫星的覆盖范围有限，整个星座构成覆盖全球的通信网。</figcaption>
+        </figure>
+
+        <p class="section-lead tight">NOAA-21 与 NOAA-20 是 NOAA 的极轨气象卫星，运行在约 824 公里的太阳同步轨道上，搭载 VIIRS 等载荷，每天两次扫过同一地点，为数值天气预报提供全球观测。</p>
+        <div class="pair">
+          <figure>
+            <img src="images/07-noaa21.webp" width="2224" height="1532" alt="NOAA-21 掠过极光带">
+            <figcaption><strong>NOAA-21</strong>2022 年 11 月发射，还带上了首台业务化运行的紧凑型日冕仪。图中是它掠过极光带时的画面。</figcaption>
+          </figure>
+          <figure>
+            <img src="images/08-noaa20.webp" width="2560" height="1490" alt="NOAA-20 飞越夜侧">
+            <figcaption><strong>NOAA-20</strong>同系列的前一颗，2017 年发射。飞越夜侧时，城市灯光在昼夜波段里连成脉络。</figcaption>
+          </figure>
+        </div>
+
+        <p class="section-lead tight">国际空间站约 400 公里高、92 分钟绕地球一圈，因此每 24 小时要经历 16 次日出与日落。下面这组是同一个黄昏与清晨的对照。</p>
+        <div class="pair">
+          <figure>
+            <img src="images/09-iss-sunset.webp" width="2560" height="1471" alt="国际空间站越过晨昏线，日落">
+            <figcaption><strong>日落</strong>穿过晨昏线的一刻，大气层被夕阳染成橙红。</figcaption>
+          </figure>
+          <figure>
+            <img src="images/10-iss-sunrise.webp" width="2560" height="1408" alt="国际空间站日出">
+            <figcaption><strong>日出</strong>太阳从地平线后升起，蓝白的晨光沿大气边缘铺开，太阳翼在逆光里只剩剪影。</figcaption>
+          </figure>
+        </div>
+
+        <figure class="bleed fig-side">
+          <img src="images/11-beidou-m26.webp" width="2560" height="1490" alt="北斗三号 M26 与地球">
+          <figcaption><strong>北斗三号 M26</strong>北斗三号于 2020 年 7 月建成并开通全球服务，采用 GEO、IGSO、MEO 三种轨道混合的星座：中圆轨道的 M 系列卫星负责全球覆盖，静止与倾斜同步轨道卫星则长期驻留亚太上空。它还有一项少见的短报文通信能力——没有手机信号的地方，也能发出文字与位置。图中这颗 BEIDOU-3 M26 属于 MEO 组，双翼太阳板在地球晨昏光下展开，下方是红海与阿拉伯半岛。</figcaption>
+        </figure>
+      </div>
+
+      <!-- 天空文化 -->
+      <div class="module">
+        <h3><span class="num-sm">2.3</span>天空文化</h3>
+        <p class="section-lead tight">应用提供两种不同天空文化的星座连线方式，下列是同一片天区分别使用两种连线方式的效果。</p>
+        <div class="pair">
+          <figure>
+            <img src="images/12-iau-constellations.jpg" width="1440" height="905" alt="IAU 88 星座连线">
+            <figcaption><strong>IAU 88 星座</strong>国际天文学联合会 1922 年确定的 88 星座体系，星座之间以天区划界，是今天全球通用的标准。</figcaption>
+          </figure>
+          <figure>
+            <img src="images/13-chinese-constellations.jpg" width="1439" height="896" alt="中国传统星官连线">
+            <figcaption><strong>三垣二十八宿</strong>中国传统星官体系，依据现存苏州南宋天文图石刻（1247 年，黄裳绘、王致远刻石，今存苏州碑刻博物馆，刻星 1400 余颗）并结合传世文献考证复原。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 任务回放 -->
+      <div class="module">
+        <h3><span class="num-sm">2.4</span>航天历史</h3>
+        <p class="section-lead tight">SPICE 是美国航空航天局喷气推进实验室（JPL）下属的 NAIF 团队开发的一套航天器辅助数据系统，用于描述航天器的轨道、姿态、仪器指向及相关时间。各任务以星历内核（kernel）文件的形式定期发布，其中记录了探测器在给定时刻的位置与朝向。</p>
+        <p class="section-lead tight">应用读取这些文件，以第一视角复现任务的执行过程：还原探测器在给定时刻的位置与朝向，并按当时的视角呈现。目前已收录 17 个任务的星历，下面从中选取三次回放。</p>
+        <figure class="fig-side">
+          <img src="images/23-apollo15.webp" width="1440" height="1410" alt="阿波罗 15 号回放：地球悬在月平线上方，下缘被月面遮挡">
+          <figcaption><strong>阿波罗 15 号</strong>美国阿波罗计划的第四次载人登月任务，1971 年 7 月 26 日发射，首次携带月球车，在哈德利—亚平宁地区停留约三天。图为 1971 年 7 月 31 日 23:30 UTC 的回放：飞船位于月球附近，距地球约 400,504 公里；地球悬在月平线上方，下缘已被月面遮挡。</figcaption>
+        </figure>
+
+        <div class="pair">
+          <figure>
+            <img src="images/14-chandrayaan.webp" width="2560" height="1425" alt="月船任务，贴近月面视角">
+            <figcaption><strong>月船任务</strong>印度的首个月球探测器，2008 年 10 月 22 日发射，同年 11 月进入约 100 公里的极轨，携带 11 台载荷；其观测数据在 2009 年确认了月球表面存在水分子。图为 2009 年 8 月 28 日 14:00:53 UTC 的回放，接近任务结束：视角贴近月面，环形山与明暗界线位于上方，太阳在下缘形成强烈的光晕。</figcaption>
+          </figure>
+          <figure>
+            <img src="images/15-venus-express.webp" width="2560" height="1438" alt="金星快车，金星呈细月牙">
+            <figcaption><strong>金星快车</strong>欧洲空间局的金星探测器，2005 年 11 月 9 日发射，2006 年 4 月进入金星轨道，主要研究金星的大气、云层与地表温度，任务于 2014 年底结束。图为 2014 年 12 月 15 日的回放：金星在太阳附近呈极细的月牙，背景为中国传统星官的连线。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 历算 -->
+      <div class="module">
+        <h3><span class="num-sm">2.5</span>历算功能</h3>
+        <p class="section-lead tight">应用可以按指定的时间范围与观测者，计算该时段内发生的天象与卫星过境，并以列表形式给出每次事件的时间与相关参数。</p>
+        <div class="pair">
+          <figure>
+            <img src="images/16-calculation-satellite.webp" width="1400" height="838" alt="卫星过境地区与时刻表">
+            <figcaption><strong>卫星过境</strong>以国际空间站（ZARYA）为例，按 30 秒步长采样，算出它一天里依次飞越的海域与国境——塔斯曼海、新西兰、太平洋、美国、加拿大——每一段都给出起止的 UTC 时刻。</figcaption>
+          </figure>
+          <figure>
+            <img src="images/17-calculation-events.webp" width="1400" height="838" alt="天体事件查询，水星合日">
+            <figcaption><strong>天体事件</strong>以观测者为基准，列出 2026 年水星「合日」的若干时刻，并附上距角与视黄经的判定条件与容差，可逐条核对。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 迭代 -->
+  <section id="iteration" class="section">
+    <div class="wrap">
+      <h2><span class="num">03</span>项目迭代</h2>
+      <p class="section-lead">应用的界面与天空渲染都经过一次重写。</p>
+
+      <div class="module">
+        <h3><span class="num-sm">3.1</span>UI 重写</h3>
+        <figure class="bleed fig-side">
+          <img src="images/01-earth.webp" width="1280" height="720" alt="第一版界面，Java Swing 风格">
+          <figcaption><strong>第一版</strong>界面采用 Java Swing 风格，包含菜单栏、左侧天体列表与右侧信息面板，三栏占据了部分画面。</figcaption>
+        </figure>
+        <div class="pair">
+          <figure>
+            <img src="images/18-ui-immersive.webp" width="1172" height="738" alt="新界面折叠状态，只留星空">
+            <figcaption><strong>折叠之后</strong>重写后的界面默认收起控件与窗口，画面中只保留星空。</figcaption>
+          </figure>
+          <figure>
+            <img src="images/17-calculation-events.webp" width="1400" height="838" alt="新界面的浮层面板">
+            <figcaption><strong>唤出面板</strong>需要时展开控件面板，面板以半透明窗口的形式浮在画面上方。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="module">
+        <h3><span class="num-sm">3.2</span>天空渲染</h3>
+        <div class="pair">
+          <figure>
+            <img src="images/19-sky-before.webp" width="1600" height="1000" alt="最初的天空渲染">
+            <figcaption><strong>最初的天空</strong>最初的渲染中，星点较大且边缘柔和，银河呈现为较模糊的亮带，亮星之外的细节较少。</figcaption>
+          </figure>
+          <figure>
+            <img src="images/20-sky-after.webp" width="1400" height="875" alt="迭代后的天空渲染">
+            <figcaption><strong>迭代之后</strong>迭代后提高了可绘制的恒星数量，星点更细，并按色温呈现不同偏色；银河的尘埃带与暗区层次更清楚。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 科学性 -->
+  <section id="science" class="section">
+    <div class="wrap">
+      <h2><span class="num">04</span>科学性</h2>
+      <div class="prose">
+        <p>天文应用的科学性需要外部数据检验。在项目开发之前，我们建立了一套检验流程：将应用底层计算的科学数据与外部星历逐项对比，偏差超出阈值即判定为不通过。每项功能上线前都要经过这一流程。</p>
+        <p>星表数据以数值形式呈现，难以直接判断结果的准确性。为此我们选取了一张 NASA 的实拍照片进行对照。</p>
+      </div>
+      <div class="pair science-pair">
+        <figure>
+          <img src="images/21a-science-nasa.jpg" width="1280" height="860" alt="NASA 实拍：Artemis II 舷窗中的地球与星空">
+          <figcaption><strong>NASA 实拍</strong>Artemis II 指令长 Reid Wiseman 在月球转移注入（TLI）之后，从猎户座飞船舷窗拍下这张照片，时间为 2026-04-03 00:27:39 UTC。地球被满月的月光照亮，背景星点清晰，画面右下角可见黄道光与金星；左侧的斜线为舷窗边框。</figcaption>
+        </figure>
+        <figure>
+          <img src="images/21b-science-sim.jpg" width="1280" height="860" alt="Visual Universe 在同一时刻的模拟结果">
+          <figcaption><strong>Visual Universe 模拟</strong>同一时刻、同一朝向的模拟结果。星点的位置与亮度、黄道光的角度、金星的位置，以及地球的相位与轮廓，均与实拍一致；除左侧舷窗边框外，两图基本重合。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>Visual Universe</p>
+    <p class="foot-links"><a href="#top">回到顶部</a></p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="图片放大">
+  <button class="lb-close" type="button" aria-label="关闭">✕</button>
+  <figure tabindex="-1">
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
